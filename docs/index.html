@@ -1,16 +1,26 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mon 2027</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1d2766">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f4fa;--card:#fff;--tx:#171b33;--mu:#5d6382;--in:#1d2766;--or:#e5a50a;--ok:#1f8a5b;--li:#dcdfee;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#10132a;--card:#1a1f3f;--tx:#eef0ff;--mu:#a5abd0;--li:#30376a;color-scheme:dark}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,sans-serif;padding-bottom:90px}
-header{background:var(--in);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 14px}h1{margin:0;font:700 26px Georgia,serif}
-#year{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-top:10px}#year i{height:8px;background:#ffffff30;overflow:hidden}#year b{display:block;height:100%;background:var(--or)}
-main{padding:12px;max-width:640px;margin:auto}h2{font:700 19px Georgia,serif;margin:20px 0 6px}
-.it{background:var(--card);border-bottom:1px solid var(--li);padding:11px;display:flex;gap:10px;align-items:flex-start}.it>div{flex:1;min-width:0;overflow-wrap:anywhere}small{color:var(--mu);display:block}
-button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--li);border-radius:8px;padding:9px;max-width:100%}
-button.p{background:var(--in);color:#fff;border-color:var(--in)}input[type=checkbox]{width:22px;height:22px;accent-color:var(--ok)}
-progress{width:100%;height:9px;accent-color:var(--ok)}
-nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(6,1fr);background:var(--card);border-top:1px solid var(--li);padding-bottom:env(safe-area-inset-bottom)}
-nav button{border:0;border-radius:0;font-size:11px;padding:12px 0}nav .on{color:#fff;background:var(--in)}
-dialog{width:min(94vw,460px);background:var(--bg);color:var(--tx);border:0;border-radius:12px}label{display:block;margin:8px 0;font-size:14px}label>*{display:block;width:100%}
-</style></head><body><header><h1>Mon 2027</h1><div id="sub"></div><div id="year"></div></header><main id="m"></main><nav id="n"></nav><dialog id="d"></dialog><script src="app.js"></script></body></html>
+:root{--bg:#f6f3ff;--card:#fff;--tx:#1c1140;--mu:#665b8c;--li:#e4ddfa;--a:#6c2bd9;--b:#e0338a;--or:#ffb703;--ok:#0fa67a;--t:'Unbounded',system-ui,sans-serif;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#120a2b;--card:#201445;--tx:#f4efff;--mu:#b3a6dc;--li:#3a2a70;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Outfit,system-ui,sans-serif;padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+header{background:radial-gradient(circle at 88% 20%,var(--or) 0 34px,#ffb70355 35px 52px,transparent 53px),linear-gradient(135deg,#24105c,var(--a) 55%,var(--b));color:#fff;padding:calc(26px + env(safe-area-inset-top)) 20px 26px;border-radius:0 0 32px 32px}
+h1{margin:0;font:800 32px var(--t)}#sub{text-transform:capitalize;opacity:.9}
+#year{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin-top:18px}#year i{height:10px;border-radius:9px;background:#ffffff38;overflow:hidden}#year b{display:block;height:100%;background:var(--or)}
+main{padding:14px;max-width:640px;margin:auto}h2{font:600 17px var(--t);margin:24px 0 10px}
+main>h2:first-child{margin-top:4px;padding:20px;border-radius:22px;background:linear-gradient(120deg,#0b7f68,#1557a8);color:#fff}
+.it{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--li);border-radius:18px;padding:14px;margin:0 0 10px}.it>div,.it>span{flex:1;min-width:0;overflow-wrap:anywhere}small{display:block;color:var(--mu)}
+.it:has(>input:checked){border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--li);border-radius:12px;padding:9px 12px;max-width:100%}
+button.p{background:linear-gradient(90deg,var(--a),var(--b));color:#fff;border:0;border-radius:30px;padding:12px 20px;font-weight:600}button:active{transform:scale(.96)}
+:focus-visible{outline:3px solid var(--or)}input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--ok)}
+progress{width:100%;height:12px;border:0;border-radius:9px;overflow:hidden;background:var(--li)}progress::-webkit-progress-bar{background:var(--li)}progress::-webkit-progress-value{background:linear-gradient(90deg,var(--ok),var(--or))}
+nav{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(6,1fr);background:var(--card);border:1px solid var(--li);border-radius:24px;padding:5px;box-shadow:0 10px 30px #24105c40}
+nav button{border:0;border-radius:18px;background:none;font-size:10px;padding:6px 0}nav button::before{display:block;font-size:21px}
+[data-v=Accueil]::before{content:"🏠"}[data-v=Objectifs]::before{content:"🎯"}[data-v=Argent]::before{content:"💰"}[data-v=Projets]::before{content:"🚀"}[data-v=Agenda]::before{content:"🗓️"}[data-v=Bilan]::before{content:"📈"}
+nav .on{background:linear-gradient(135deg,var(--a),var(--b));color:#fff}
+dialog{width:min(94vw,460px);background:var(--bg);color:var(--tx);border:0;border-radius:24px}dialog::backdrop{background:#120a2bcc}label:not(.it){display:block;margin:8px 0;font-size:14px}label:not(.it)>*{display:block;width:100%}
+#go{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;text-align:center;padding:24px;color:#fff;background:linear-gradient(170deg,#140a38,var(--a) 55%,var(--b) 80%,var(--or))}
+#go strong{font:800 clamp(72px,28vw,150px)/1 var(--t)}#go button{border:0;border-radius:40px;background:#fff;color:#24105c;font:600 18px var(--t);padding:18px 42px}
+@media(prefers-reduced-motion:no-preference){#go{transition:transform .5s,opacity .5s}#go.off{transform:translateY(-100%);opacity:0}}
+</style></head><body><div id="go"><div>Mon année</div><strong>2027</strong><div>Mes rêves, mes routines, mes victoires.</div><button onclick="this.parentNode.classList.add('off');setTimeout(()=>this.parentNode.remove(),500)">Entrer</button></div><header><h1>Mon 2027</h1><div id="sub"></div><div id="year"></div></header><main id="m"></main><nav id="n"></nav><dialog id="d"></dialog><script src="app.js"></script></body></html>
