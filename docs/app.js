@@ -43,7 +43,9 @@ const V={
 Accueil(){const t=today(),total=D.ep.reduce((s,e)=>s+solde(e.nom),0);
  D.rout.forEach(r=>r.debut=r.debut||t);
  const r=D.rout.map((r,i)=>due(r,new Date())?`<label class="it"><input style="width:22px" type="checkbox" data-r="${i}" ${r.ok?.[t]?'checked':''}><span>${esc(r.nom)}<small>${esc(r.mom)}, série : ${streak(r)}</small></span></label>`:'').join('');
- return `<h2>Total épargné : ${f(total)}</h2><h2>Routines du jour</h2>${r||'<small>Ajoutez vos routines dans Objectifs.</small>'}`+
+ const due_=D.rout.filter(x=>due(x,new Date())),ok=due_.filter(x=>x.ok?.[t]).length,p=due_.length?Math.round(100*ok/due_.length):0,best=Math.max(0,...D.rout.map(streak));
+ return `<div class="hero"><div class="ring" style="--p:${p}"><span>${p<1?'🌱':p<50?'🌿':p<100?'🌳':'🏆'}</span></div><div><b>${p} %</b>${p==100?'Journée gagnée, bravo !':p?'Votre arbre pousse, continuez.':'Cochez une routine pour faire pousser.'}</div></div>
+ <div class="tiles">${[['🔥',best,'jours de série','Objectifs'],['💰',f(total),'épargnés','Argent'],['🎯',D.obj.length,'objectifs','Objectifs'],['🚀',D.proj.length,'projets','Projets']].map(([i,v,l,g])=>`<button data-v="${g}"><i>${i}</i><b>${v}</b>${l}</button>`).join('')}</div><h2>Routines du jour</h2>${r||'<small>Ajoutez vos routines dans Objectifs.</small>'}`+
  sec('À faire (aujourd’hui et en retard)','tache',list('tache',task,x=>!x.fait&&x.date<=t))},
 Objectifs(){return sec('Mes objectifs','obj',list('obj',o=>`<b>${esc(o.nom)}</b><small>${esc(o.dom)} ${esc(o.date)}, ${pct(o)} %</small>${bar(pct(o),100)}`+steps(o).map((s,k)=>`<span style="display:block"><input type="checkbox" data-s="${D.obj.indexOf(o)},${k}" ${o.faits?.[s]?'checked':''}> ${esc(s)}</span>`).join('')))+
  sec('Mes routines','rout',list('rout',r=>`${esc(r.nom)}<small>${esc(r.mom)}, ${esc(r.jours)}</small>`))},
@@ -62,8 +64,8 @@ Bilan(){const moy=D.obj.length?Math.round(D.obj.reduce((s,o)=>s+pct(o),0)/D.obj.
  sec('Mes bilans','bilan',list('bilan',b=>`<b>${esc(b.nom)}</b><small>Réussi : ${esc(b.ok)}<br>Bloqué : ${esc(b.ko)}<br>Je change : ${esc(b.next)}</small>`))+
  `<h2>Sauvegarde et PIN</h2><p><button data-a="copy">Copier la sauvegarde</button> <button data-a="load">Restaurer</button> <button data-a="pin">Code PIN</button></p><textarea id="bk" rows="4" style="width:100%" placeholder="Collez ici une sauvegarde à restaurer"></textarea>`}};
 let tab='Accueil';
-function draw(){$('#m').innerHTML=V[tab]();
- $('#n').innerHTML=Object.keys(V).map(k=>`<button data-v="${k}" class="${k==tab?'on':''}">${k}</button>`).join('');
+function draw(){document.body.dataset.tab=tab;$('#m').innerHTML=V[tab]();
+ $('#n').innerHTML=Object.keys(V).map(k=>`<button data-v="${k}" aria-label="${k}" class="${k==tab?'on':''}">${k}</button>`).join('');
  const now=new Date();$('#sub').textContent=now.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
  $('#year').innerHTML=[...Array(12)].map((_,m)=>{const a=new Date(2027,m,1),b=new Date(2027,m+1,1);return `<i><b style="width:${Math.min(1,Math.max(0,(now-a)/(b-a)))*100}%"></b></i>`}).join('')}
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const{v,e:ed,a}=b.dataset;
